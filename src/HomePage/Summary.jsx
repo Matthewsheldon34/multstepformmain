@@ -28,16 +28,14 @@ const addonsTotal=selectedAddons.reduce((sum,a)=>sum+a.lineTotal,0)
 const total=planPrice + addonsTotal
 return (
     <>
-    <div className="w-auto space-x-1.5 p-5 ">
+    <div className="w-auto space-x-1.5  ">
   <form 
-    className="  rounded-3xl  bg-[hsl(220, 23%, 98%)] px-5 py-5  grid justify-center gap-3.5 items-center h-auto w-auto">
+    className="  rounded-3xl  bg-[hsl(220, 23%, 98%)] px-2 py-5  grid justify-center gap-3.5 items-center h-auto w-auto">
     <div className="flex my-2 space-x-2 gap-2 mx-auto">
 
-        
-
-    <div className=" space-x-2  ">
-    <div className=" space-x-1.5 p-5 w-auto">
-<label htmlFor="add-ons" className="text-2xl font-bold font-sans p-2 text-[hsl(240,3%,6%)]">
+    <div className=" space-x-0  ">
+    <div className=" space-x-1.5 p-2 w-90 lg:w-auto">
+<label htmlFor="add-ons" className="text-2xl font-bold font-sans  text-[hsl(240,3%,6%)]">
         Finishing up
     </label>
     <p className="text-[hsl(231,11%,63%)] font-mono font-bold text-sm whitespace-nowrap">Double-check everything looks OK before confirming.</p>

@@ -37,7 +37,7 @@ function SelectPlan({
               role="button"
               tabIndex={0}
               aria-pressed={isSelected}
-              className={`relative flex flex-col gap-4 p-4 w-40 border-2 rounded-md cursor-pointer transition-all ${
+              className={`relative flex flex-col gap-4 p-4 w-25 lg:w-40 border-2 rounded-md cursor-pointer transition-all ${
                 isSelected
                   ? "border-blue-950 bg-blue-50 shadow-md"
                   : "border-gray-300 hover:border-blue-400"

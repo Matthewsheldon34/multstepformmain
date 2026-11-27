@@ -27,17 +27,17 @@ function Addsons({ billingCycle,onBack,onNext,quantities, setQuantities }) {
   };
 
   return (
-    <div className="w-auto space-x-1.5 p-5 ">
+    <div className="w-auto space-x-1.5 ">
         <form 
-    className="  rounded-3xl  bg-[hsl(216, 56%, 98%)] px-5 py-5  grid justify-center gap-3.5 items-center h-auto w-auto">
+    className="  rounded-3xl  bg-[hsl(216, 56%, 98%)] px-2 py-5  grid justify-center gap-3.5 items-center h-auto w-auto">
       <div className="flex my-2 space-x-2 gap-2 mx-auto">
     
     <div className=" space-x-2  ">
- <div className="space-x-1.5 p-5 w-7/12">
-        <h1 className="text-2xl font-bold font-sans p-2 text-[hsl(240,3%,6%)]">
+ <div className="space-x-1.5 p-5  w-20 lg:w-auto">
+        <h1 className="text-2xl whitespace-nowrap   font-bold font-sans p-2 text-[hsl(240,3%,6%)]">
           Pick add-ons
         </h1>
-        <p className="text-[hsl(231,11%,63%)] font-mono  whitespace-nowrap">
+        <p className="text-[hsl(231,11%,63%)] font-mono text-xs whitespace-nowrap">
           Add-ons help enhance your gaming experience.
         </p>
       </div>
@@ -66,7 +66,7 @@ function Addsons({ billingCycle,onBack,onNext,quantities, setQuantities }) {
                   className="w-4 h-4 accent-blue-950"
                 />
                 <div>
-                  <p className="font-medium text-white">{addon.label}</p>
+                  <p className="font-medium text-[hsl(231,11%,63%)] whitespace-nowrap">{addon.label}</p>
                   <p className="text-sm text-[hsl(231,11%,63%)]  whitespace-nowrap">{addon.text}</p>
                 </div>
               </label>
@@ -76,7 +76,7 @@ function Addsons({ billingCycle,onBack,onNext,quantities, setQuantities }) {
                 <p className="text-sm font-medium text-[hsl(231,11%,63%)]">
                   ${unit}{suffix}
                   {qty > 1 && (
-                    <span className="text-white font-bold">
+                    <span className="text-blue-950 font-bold">
                       {" "}× {qty} = ${total}{suffix}
                     </span>
                   )}
