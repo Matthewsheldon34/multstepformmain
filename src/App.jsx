@@ -11,41 +11,40 @@ function App() {
   const [step, setStep] = useState(1);
   const [user, setUser] = useState({ name: "", email: "", phone: "" });
   const [billingCycle, setBillingCycle] = useState("monthly");
-  const [selectedPlan, setSelectedPlan] = useState(null);   
+  const [selectedPlan, setSelectedPlan] = useState(null);
   const [quantities, setQuantities] = useState({});
-  const [error, setError] = useState("");                    
+  const [error, setError] = useState("");
 
-  // 🔒 THE RULEBOOK — one function decides every step's requirements
-  const canLeaveStep = (n) => {
-    switch (n) {
+  // 🔒 central advance — accepts fresh data so step 1 isn't a stale-state race
+  const tryAdvance = (fromStep, freshUser = null) => {
+    const u = freshUser ?? user;   // use the new data if passed, else existing state
+
+    let valid = true;
+    let msg = "";
+
+    switch (fromStep) {
       case 1:
-        return Boolean(
-          user.name.trim() && user.email.trim() && user.phone.trim()
-        );
+        valid = Boolean(u.name.trim() && u.email.trim() && u.phone.trim());
+        msg = "Please fill in all fields before continuing.";
+        break;
       case 2:
-        return Boolean(selectedPlan);
+        valid = Boolean(selectedPlan);
+        msg = "Please select a plan before continuing.";
+        break;
       case 3:
-        // add-ons are OPTIONAL per spec → always allowed
-        return true;
       case 4:
-        return true;   // summary has nothing to validate
+        valid = true;
+        break;
       default:
-        return false;
+        valid = false;
+        msg = "Something went wrong.";
     }
-  };
 
-  // 🔒 central advance — every Next/Confirm button goes through this
-  const tryAdvance = (fromStep) => {
-    if (!canLeaveStep(fromStep)) {
-      setError(
-        fromStep === 1
-          ? "Please fill in all fields before continuing."
-          : fromStep === 2
-          ? "Please select a plan before continuing."
-          : "Please complete this step before continuing."
-      );
+    if (!valid) {
+      setError(msg);
       return;
     }
+
     setError("");
     setStep(fromStep + 1);
   };
@@ -57,7 +56,7 @@ function App() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-blue-50 p-6">
-      <div className="lg:flex gird gap-6 bg-white rounded-2xl shadow-lg p-4 w-full max-w-4xl min-h-[600px]">
+      <div className="flex gap-6 bg-white rounded-2xl shadow-lg p-4 w-full max-w-4xl min-h-[600px]">
         <Sidebar currentStep={step} />
 
         <main className="flex-1 flex flex-col p-6">
@@ -71,7 +70,7 @@ function App() {
             <SignUpForm
               user={user}
               setUser={setUser}
-              onNext={() => tryAdvance(1)}  
+              onNext={(data) => tryAdvance(1, data)}   // ✅ data is the parameter
             />
           )}
 
@@ -102,7 +101,7 @@ function App() {
               selectedPlan={selectedPlan}
               quantities={quantities}
               onBack={() => goBack(3)}
-              onNext={() => tryAdvance(4)}
+              onConfirm={() => tryAdvance(4)}
             />
           )}
 

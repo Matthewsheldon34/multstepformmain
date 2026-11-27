@@ -26,7 +26,7 @@ setErrors(newErrors);
 if(Object.keys(newErrors).length===0 && typeof onNext==="function"){
       setUser({ name: name.trim(), email: email.trim(), phone: phone.trim() });  
       onNext();  
-}
+} onNext({ name: name.trim(), email: email.trim(), phone: phone.trim() }); 
 };
 return (
     <>
