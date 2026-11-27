@@ -19,7 +19,7 @@ function App() {
   const tryAdvance = (fromStep, freshUser = null) => {
     const u = freshUser ?? user;   // use the new data if passed, else existing state
 
-    let valid = true;
+    let valid;
     let msg = "";
 
     switch (fromStep) {
@@ -101,7 +101,7 @@ function App() {
               selectedPlan={selectedPlan}
               quantities={quantities}
               onBack={() => goBack(3)}
-              onConfirm={() => tryAdvance(4)}
+              onNext={() => tryAdvance(4)}
             />
           )}
 
