@@ -36,14 +36,14 @@ return (
        
     <form onSubmit={handleSubmit}
     noValidate
-    className="  rounded-2xl  px- py-2  flex justify-center gap-3.5 items-center  w-auto">
+    className="  rounded-2xl  px-2 py-2  flex justify-center gap-3.5 items-center  w-auto">
     
     <div className="space-x-0.5 px-2 py-2 w-auto flex">
 
 {/* Form Fields */}
 <div className="space-x-0.5 p-2 py-2 w-auto justify-center">
         <div className="p-5 w-auto space-x-1.5">
-             <h2 className="text-3xl font-bold font-sans text-center text-[hsl(235,7%,64%)]">Sign Up</h2>
+            <h2 className="text-3xl font-bold font-sans text-center text-[hsl(235,7%,64%)]">Sign Up</h2>
 <h1 className="text-2xl font-bold font-sans p-2 text-[hsl(240,3%,6%)]"> Personal info</h1>
         <p className="text-[hsl(231,11%,63%)] font-mono text-sm">
 Please provide your name, email address, and phone number.</p>

@@ -55,8 +55,8 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-blue-50 p-6">
-      <div className="flex gap-6 bg-white rounded-2xl shadow-lg p-4 w-full max-w-4xl min-h-[600px]">
+    <div className="min-h-screen items-center justify-center bg-blue-50 p-6">
+      <div className=" gap-6 lg:flex grid  bg-white rounded-2xl shadow-lg p-4 w-full max-w-4xl min-h-150">
         <Sidebar currentStep={step} />
 
         <main className="flex-1 flex flex-col p-6">
@@ -70,7 +70,7 @@ function App() {
             <SignUpForm
               user={user}
               setUser={setUser}
-              onNext={(data) => tryAdvance(1, data)}   // ✅ data is the parameter
+              onNext={(data) => tryAdvance(1, data)}   
             />
           )}
 
